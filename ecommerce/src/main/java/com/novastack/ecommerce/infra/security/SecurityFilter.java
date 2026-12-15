@@ -1,7 +1,7 @@
 package com.novastack.ecommerce.infra.security;
 
-import com.novastack.ecommerce.model.auth.User;
-import com.novastack.ecommerce.repository.UserRepository;
+import com.novastack.ecommerce.modules.users.model.User;
+import com.novastack.ecommerce.modules.users.repository.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;

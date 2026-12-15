@@ -1,19 +1,17 @@
-package com.novastack.ecommerce.dto.auth;
+package com.novastack.ecommerce.modules.auth.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-public record UserResponseDTO(
-        @NotBlank
-        @Size(max = 150)
-        String name,
-
+public record LoginRequestDTO(
         @NotBlank
         @Email
         @Size(max = 150)
         String email,
 
-        String phone
+        @NotBlank
+        @Size(min = 8, max = 255)
+        String password
 ) {
 }

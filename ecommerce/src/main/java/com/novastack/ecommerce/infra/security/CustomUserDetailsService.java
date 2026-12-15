@@ -1,9 +1,9 @@
 package com.novastack.ecommerce.infra.security;
 
-import com.novastack.ecommerce.model.auth.Admin;
-import com.novastack.ecommerce.model.auth.Customer;
-import com.novastack.ecommerce.model.auth.User;
-import com.novastack.ecommerce.repository.UserRepository;
+import com.novastack.ecommerce.modules.users.model.Admin;
+import com.novastack.ecommerce.modules.users.model.Customer;
+import com.novastack.ecommerce.modules.users.model.User;
+import com.novastack.ecommerce.modules.users.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

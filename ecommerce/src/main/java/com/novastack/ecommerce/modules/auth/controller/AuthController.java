@@ -1,12 +1,11 @@
-package com.novastack.ecommerce.controller.auth;
+package com.novastack.ecommerce.modules.auth.controller;
 
 
-import com.novastack.ecommerce.Service.AuthService;
-import com.novastack.ecommerce.dto.auth.UserResponseDTO;
-import com.novastack.ecommerce.dto.auth.login.LoginRequestDTO;
-import com.novastack.ecommerce.dto.auth.register.RegisterRequestDTO;
+import com.novastack.ecommerce.modules.auth.service.AuthService;
+import com.novastack.ecommerce.modules.auth.dto.response.UserResponseDTO;
+import com.novastack.ecommerce.modules.auth.dto.request.LoginRequestDTO;
+import com.novastack.ecommerce.modules.auth.dto.request.RegisterRequestDTO;
 import com.novastack.ecommerce.infra.security.TokenService;
-import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

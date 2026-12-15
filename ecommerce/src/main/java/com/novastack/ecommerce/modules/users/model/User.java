@@ -1,4 +1,4 @@
-package com.novastack.ecommerce.model.auth;
+package com.novastack.ecommerce.modules.users.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
