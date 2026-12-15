@@ -18,4 +18,8 @@ public class Customer extends User {
     public Customer(String name, String email, String password, String phone) {
         super(name, email, password, phone);
     }
+
+    public Customer() {
+        super();
+    }
 }
