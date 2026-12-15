@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+
+    <title>Verificação de e-mail | NovaStack</title>
+
+    <style>
+        :root {
+            color-scheme: light dark;
+            supported-color-schemes: light dark;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .email-background {
+            background-color: #F2F3F5;
+        }
+
+        .email-container {
+            background-color: #FFFFFF;
+        }
+
+        .email-text {
+            color: #101114;
+        }
+
+        .email-muted {
+            color: #62656D;
+        }
+
+        .email-border {
+            border-color: #E5E7EB;
+        }
+
+        .otp-container {
+            background-color: #F3F4F6;
+            border: 1px solid #E5E7EB;
+        }
+
+        .brand-accent {
+            color: #2563EB;
+        }
+
+        .brand-logo {
+            color: #101114;
+        }
+
+        @media only screen and (max-width: 600px) {
+            .email-wrapper {
+                padding: 20px 12px !important;
+            }
+
+            .email-content {
+                padding: 30px 22px !important;
+            }
+
+            .email-header {
+                padding: 22px !important;
+            }
+
+            .email-footer {
+                padding: 20px 22px !important;
+            }
+
+            .email-title {
+                font-size: 23px !important;
+            }
+
+            .otp-code {
+                font-size: 29px !important;
+                letter-spacing: 6px !important;
+            }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .email-background {
+                background-color: #101114 !important;
+            }
+
+            .email-container {
+                background-color: #17181D !important;
+            }
+
+            .email-text {
+                color: #FFFFFF !important;
+            }
+
+            .email-muted {
+                color: #B5B7BE !important;
+            }
+
+            .email-border {
+                border-color: #30323A !important;
+            }
+
+            .otp-container {
+                background-color: #22242B !important;
+                border-color: #343741 !important;
+            }
+
+            .brand-accent {
+                color: #60A5FA !important;
+            }
+
+            .brand-logo {
+                color: #FFFFFF !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="email-background"
+      style="margin:0;padding:0;background-color:#F2F3F5;">
+
+<!-- Preheader -->
+<div style="
+        display:none;
+        font-size:1px;
+        color:transparent;
+        line-height:1px;
+        max-height:0;
+        max-width:0;
+        opacity:0;
+        overflow:hidden;
+        mso-hide:all;
+    ">
+    Utilize seu código de verificação para concluir seu cadastro.
+</div>
+
+<table width="100%"
+       cellpadding="0"
+       cellspacing="0"
+       border="0"
+       role="presentation"
+       class="email-background"
+       style="
+               background-color:#F2F3F5;
+               width:100%;
+           ">
+
+    <tr>
+        <td align="center"
+            class="email-wrapper"
+            style="padding:45px 15px;">
+
+            <!-- Main container -->
+            <table width="100%"
+                   cellpadding="0"
+                   cellspacing="0"
+                   border="0"
+                   role="presentation"
+                   class="email-container"
+                   style="
+                           max-width:520px;
+                           background-color:#FFFFFF;
+                           border:1px solid #E5E7EB;
+                       ">
+
+                <!-- Header -->
+                <tr>
+                    <td class="email-header email-border"
+                        style="
+                                padding:28px 32px;
+                                border-bottom:1px solid #E5E7EB;
+                            ">
+
+                        <table width="100%"
+                               cellpadding="0"
+                               cellspacing="0"
+                               border="0"
+                               role="presentation">
+
+                            <tr>
+                                <td align="left">
+                                        <span class="brand-logo"
+                                              style="
+                                                  font-size:19px;
+                                                  font-weight:700;
+                                                  letter-spacing:-0.6px;
+                                                  color:#101114;
+                                              ">
+                                            NovaStack
+                                        </span>
+                                </td>
+
+                                <td align="right">
+                                        <span class="email-muted"
+                                              style="
+                                                  font-size:10px;
+                                                  font-weight:600;
+                                                  letter-spacing:1px;
+                                                  color:#62656D;
+                                              ">
+                                            CONTA
+                                        </span>
+                                </td>
+                            </tr>
+
+                        </table>
+
+                    </td>
+                </tr>
+
+                <!-- Content -->
+                <tr>
+                    <td class="email-content"
+                        style="padding:40px 32px 35px;">
+
+                        <h1 class="email-text email-title"
+                            style="
+                                    margin:0 0 16px;
+                                    font-size:26px;
+                                    line-height:1.3;
+                                    font-weight:600;
+                                    letter-spacing:-0.8px;
+                                    color:#101114;
+                                ">
+                            Verifique seu endereço de e-mail.
+                        </h1>
+
+                        <p class="email-muted"
+                           style="
+                                   margin:0 0 30px;
+                                   font-size:14px;
+                                   line-height:1.8;
+                                   color:#62656D;
+                               ">
+                            Para continuar com a criação da sua conta,
+                            insira o código de verificação abaixo.
+                        </p>
+
+                        <!-- OTP -->
+                        <table width="100%"
+                               cellpadding="0"
+                               cellspacing="0"
+                               border="0"
+                               role="presentation"
+                               class="otp-container"
+                               style="
+                                       width:100%;
+                                       background-color:#F3F4F6;
+                                       border:1px solid #E5E7EB;
+                                   ">
+
+                            <tr>
+                                <td style="padding:24px;">
+
+                                    <p class="email-muted"
+                                       style="
+                                               margin:0 0 14px;
+                                               font-size:10px;
+                                               font-weight:700;
+                                               letter-spacing:1.2px;
+                                               color:#62656D;
+                                           ">
+                                        CÓDIGO DE VERIFICAÇÃO
+                                    </p>
+
+                                    <p class="email-text otp-code"
+                                       style="
+                                               margin:0;
+                                               font-size:34px;
+                                               font-weight:700;
+                                               letter-spacing:8px;
+                                               color:#101114;
+                                               white-space:nowrap;
+                                           ">
+                                        {{otpCode}}
+                                    </p>
+
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <!-- Expiration -->
+                        <p class="email-muted"
+                           style="
+                                   margin:15px 0 0;
+                                   font-size:12px;
+                                   color:#62656D;
+                               ">
+                            Este código expira em
+                            <strong>{{expirationMinutes}} minutos.</strong>
+                        </p>
+
+                        <!-- Separator -->
+                        <table width="100%"
+                               cellpadding="0"
+                               cellspacing="0"
+                               border="0"
+                               role="presentation"
+                               style="margin:30px 0;">
+
+                            <tr>
+                                <td class="email-border"
+                                    style="
+                                            border-top:1px solid #E5E7EB;
+                                            font-size:0;
+                                            line-height:0;
+                                        ">
+                                    &nbsp;
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <!-- Security notice -->
+                        <p class="email-muted"
+                           style="
+                                   margin:0 0 15px;
+                                   font-size:13px;
+                                   line-height:1.8;
+                                   color:#62656D;
+                               ">
+                            Se você não iniciou este cadastro,
+                            ignore esta mensagem. Nenhuma conta
+                            será criada sem a verificação.
+                        </p>
+
+                        <p class="brand-accent"
+                           style="
+                                   margin:0;
+                                   font-size:12px;
+                                   line-height:1.7;
+                                   color:#2563EB;
+                               ">
+                            Por segurança, não compartilhe este
+                            código com terceiros.
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- Footer -->
+                <tr>
+                    <td class="email-footer email-border"
+                        style="
+                                padding:22px 32px;
+                                border-top:1px solid #E5E7EB;
+                            ">
+
+                        <table width="100%"
+                               cellpadding="0"
+                               cellspacing="0"
+                               border="0"
+                               role="presentation">
+
+                            <tr>
+                                <td align="left">
+                                        <span class="brand-logo"
+                                              style="
+                                                  font-size:11px;
+                                                  font-weight:700;
+                                                  letter-spacing:0.5px;
+                                                  color:#101114;
+                                              ">
+                                            NOVASTACK
+                                        </span>
+                                </td>
+
+                                <td align="right">
+                                        <span class="email-muted"
+                                              style="
+                                                  font-size:11px;
+                                                  color:#888888;
+                                              ">
+                                            E-mail automático
+                                        </span>
+                                </td>
+                            </tr>
+
+                        </table>
+
+                    </td>
+                </tr>
+
+            </table>
+
+            <!-- Bottom note -->
+            <table width="100%"
+                   cellpadding="0"
+                   cellspacing="0"
+                   border="0"
+                   role="presentation"
+                   style="max-width:520px;">
+
+                <tr>
+                    <td align="center"
+                        style="padding-top:22px;">
+
+                        <p class="email-muted"
+                           style="
+                                   margin:0;
+                                   font-size:11px;
+                                   line-height:1.6;
+                                   color:#888888;
+                               ">
+                            Esta mensagem foi enviada automaticamente.
+                            Não responda a este e-mail.
+                        </p>
+
+                    </td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
