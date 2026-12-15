@@ -1,5 +1,7 @@
 package com.novastack.ecommerce.infra.security;
 
+import com.novastack.ecommerce.model.auth.Admin;
+import com.novastack.ecommerce.model.auth.Customer;
 import com.novastack.ecommerce.model.auth.User;
 import com.novastack.ecommerce.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +18,21 @@ public class CustomUserDetailsService  implements UserDetailsService {
     private UserRepository repository;
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = this.repository.findByEmail(username).orElseThrow(() -> new UsernameNotFoundException("User not found"));
-        return new org.springframework.security.core.userdetails.User(user.getEmail(), user.getPassword(), new ArrayList<>());
+        User user = this.repository.findByEmail(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+
+        String role;
+        if (user instanceof Admin) {
+            role = "ROLE_ADMIN";
+        } else if (user instanceof Customer) {
+            role = "ROLE_CUSTOMER";
+        } else {
+            throw new UsernameNotFoundException("Invalid user type");
+        }
+
+        return new org.springframework.security.core.userdetails.User(
+                user.getEmail(),
+                user.getPassword(),
+                new ArrayList<>());
     }
 }
