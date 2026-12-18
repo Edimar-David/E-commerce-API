@@ -41,8 +41,10 @@ public class EmailService {
         helper.setTo(toEmail);
         helper.setSubject(subject);
         String html = loadTemplate(templateName);
-        html = html.replace("{{OTP}}", otp);
+        html = html.replace("{{otpCode}}", otp);
         helper.setText(html, true);
+
+
 
 
         mailSender.send(message);
