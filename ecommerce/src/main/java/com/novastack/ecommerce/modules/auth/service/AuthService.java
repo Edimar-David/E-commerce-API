@@ -62,4 +62,12 @@ public class AuthService {
         );
         return responseDTO;
     }
+
+    @Transactional
+    public User activatePendingUser(PendingCustomer pendingUser) {
+        Customer user = new Customer(pendingUser.getName(), pendingUser.getEmail(), pendingUser.getPassword(), pendingUser.getPhone());
+        this.repository.save(user);
+        this.pendingCustomerRepository.delete(pendingUser);
+        return user;
+    }
 }
