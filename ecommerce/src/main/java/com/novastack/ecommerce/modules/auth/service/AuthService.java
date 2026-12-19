@@ -33,11 +33,11 @@ public class AuthService {
 
     public void register(RegisterRequestDTO dto) {
         Optional<User> userOptional = this.repository.findByEmail(dto.email());
-        if(userOptional.isPresent()) {
+        if(userOptional.isPresent() || this.pendingCustomerRepository.existsByEmail(dto.email())) {
             throw new IllegalArgumentException("Email already registered");
         }
-        Customer customer = new Customer(dto.name(), dto.email(), passwordEncoder.encode(dto.password()), dto.phone());
-        this.customerRepository.save(customer);
+        PendingCustomer pendingCustomer = new PendingCustomer(dto.name(), dto.email(), passwordEncoder.encode(dto.password()), dto.phone());
+        this.pendingCustomerRepository.save(pendingCustomer);
         return;
 
     }
