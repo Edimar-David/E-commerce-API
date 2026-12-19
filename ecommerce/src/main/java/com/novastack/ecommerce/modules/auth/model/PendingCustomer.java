@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 @Entity
-public class PendingUser {
+public class PendingCustomer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -29,14 +29,14 @@ public class PendingUser {
 
     private String phone;
 
-    public PendingUser(String name, String email, String password, String phone) {
+    public PendingCustomer(String name, String email, String password, String phone) {
         this.name = name;
         this.email = email;
         this.password = password;
         this.phone = phone;
     }
 
-    public PendingUser() {
+    public PendingCustomer() {
     }
 
     public Long getId() {

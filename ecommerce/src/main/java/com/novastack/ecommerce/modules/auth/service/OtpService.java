@@ -2,9 +2,9 @@ package com.novastack.ecommerce.modules.auth.service;
 
 
 import com.novastack.ecommerce.modules.auth.model.OtpCode;
-import com.novastack.ecommerce.modules.auth.model.PendingUser;
+import com.novastack.ecommerce.modules.auth.model.PendingCustomer;
 import com.novastack.ecommerce.modules.auth.repository.OtpRepository;
-import com.novastack.ecommerce.modules.auth.repository.PendingUserRepository;
+import com.novastack.ecommerce.modules.auth.repository.PendingCustomerRepository;
 import jakarta.mail.MessagingException;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -21,14 +21,14 @@ public class OtpService {
 
     private final OtpRepository repository;
     private final EmailService emailService;
-   private final PendingUserRepository pendingUserRepository;
+   private final PendingCustomerRepository pendingCustomerRepository;
     private final AuthService authService;
 
 
-    public OtpService(OtpRepository repository, EmailService emailService, PendingUserRepository pendingUserRepository, AuthService authService) {
+    public OtpService(OtpRepository repository, EmailService emailService, PendingCustomerRepository pendingCustomerRepository, AuthService authService) {
         this.repository = repository;
         this.emailService = emailService;
-        this.pendingUserRepository = pendingUserRepository;
+        this.pendingCustomerRepository = pendingCustomerRepository;
         this.authService = authService;
     }
 
@@ -55,7 +55,7 @@ public class OtpService {
     }
 
     public void activatePendingUser(String email){
-        PendingUser user = this.pendingUserRepository.findByEmail(email);
+        PendingCustomer user = this.pendingCustomerRepository.findByEmail(email);
 
         authService.activatePendingUser(user);
         return;
