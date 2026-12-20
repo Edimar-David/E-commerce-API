@@ -2,7 +2,7 @@ package com.novastack.ecommerce.modules.auth.controller;
 
 
 import com.novastack.ecommerce.modules.auth.service.AuthService;
-import com.novastack.ecommerce.modules.auth.dto.response.UserResponseDTO;
+import com.novastack.ecommerce.modules.auth.dto.response.AuthenticatedResponseDTO;
 import com.novastack.ecommerce.modules.auth.dto.request.LoginRequestDTO;
 import com.novastack.ecommerce.modules.auth.dto.request.RegisterRequestDTO;
 import com.novastack.ecommerce.infra.security.TokenService;
@@ -40,8 +40,8 @@ public class AuthController {
         return ResponseEntity.noContent().build();
     }
     @PostMapping("/login")
-    public ResponseEntity<UserResponseDTO> login(@Valid @RequestBody LoginRequestDTO dto){
-        UserResponseDTO response = service.login(dto);
+    public ResponseEntity<AuthenticatedResponseDTO> login(@Valid @RequestBody LoginRequestDTO dto){
+        AuthenticatedResponseDTO response = service.login(dto);
 
         return ResponseEntity.ok(response);
     }

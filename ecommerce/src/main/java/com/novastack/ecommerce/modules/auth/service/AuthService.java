@@ -2,7 +2,7 @@ package com.novastack.ecommerce.modules.auth.service;
 
 import com.novastack.ecommerce.modules.auth.dto.request.LoginRequestDTO;
 import com.novastack.ecommerce.modules.auth.dto.request.RegisterRequestDTO;
-import com.novastack.ecommerce.modules.auth.dto.response.UserResponseDTO;
+import com.novastack.ecommerce.modules.auth.dto.response.AuthenticatedResponseDTO;
 import com.novastack.ecommerce.modules.auth.model.PendingCustomer;
 import com.novastack.ecommerce.modules.auth.repository.PendingCustomerRepository;
 import com.novastack.ecommerce.modules.users.model.Customer;
@@ -42,7 +42,7 @@ public class AuthService {
 
     }
 
-    public UserResponseDTO login(@Valid LoginRequestDTO dto) {
+    public AuthenticatedResponseDTO login(@Valid LoginRequestDTO dto) {
         Optional<User> userOptional = this.repository.findByEmail(dto.email());
         if(userOptional.isEmpty()) {
             throw new IllegalArgumentException("Invalid email or password");
@@ -54,8 +54,8 @@ public class AuthService {
         return convertToUserResponseDTO(userOptional.get());
     }
 
-    private UserResponseDTO convertToUserResponseDTO(User user){
-        UserResponseDTO responseDTO = new UserResponseDTO(
+    private AuthenticatedResponseDTO convertToUserResponseDTO(User user){
+        AuthenticatedResponseDTO responseDTO = new AuthenticatedResponseDTO(
                 user.getName(),
                 user.getEmail(),
                 user.getPhone()
