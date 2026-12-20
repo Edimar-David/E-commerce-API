@@ -14,6 +14,11 @@ public class CookieService {
         httpServletResponse.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
     }
 
+    public void clearCookie(HttpServletResponse response){
+        ResponseCookie cookie = cookieBuilder("").build();
+
+        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+    }
 
     private ResponseCookie.ResponseCookieBuilder cookieBuilder(String token) {
         return ResponseCookie.from("access_token", token)
