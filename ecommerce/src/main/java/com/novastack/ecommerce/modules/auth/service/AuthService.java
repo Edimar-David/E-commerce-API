@@ -56,6 +56,7 @@ public class AuthService {
 
     private AuthenticatedResponseDTO convertToUserResponseDTO(User user){
         AuthenticatedResponseDTO responseDTO = new AuthenticatedResponseDTO(
+                user.getId(),
                 user.getName(),
                 user.getEmail(),
                 user.getPhone()
