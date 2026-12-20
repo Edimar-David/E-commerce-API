@@ -26,6 +26,15 @@ public class OtpController {
         this.otpService = otpService;
     }
 
+    @PostMapping("/verify")
+    public ResponseEntity<?> verifyOtp(@RequestBody VerifyOtpDTO verifyOtp, HttpServletResponse httpServletResponse){
+        if (otpService.verify(verifyOtp.code(), verifyOtp.email())){
+            otpService.activatePendingUser(verifyOtp.email());
+        }
+
+        return authenticateUser(verifyOtp.email(), httpServletResponse);
+    }
+
     @NonNull
     private ResponseEntity<Void> authenticateUser(String email, HttpServletResponse httpServletResponse) {
         String token = this.tokenService.generateToken(email);
