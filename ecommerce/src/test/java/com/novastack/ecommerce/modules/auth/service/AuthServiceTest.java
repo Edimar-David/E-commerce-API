@@ -115,6 +115,29 @@ public class AuthServiceTest {
         ));
     }
 
+    @Test
+    void should_RejectRegistration_When_EmailAlreadyExists(){
+        RegisterRequestDTO dto = new RegisterRequestDTO(
+                "Teste",
+                "teste@email.com",
+                "password123",
+                "34 999999999"
+        );
+
+        when(userRepository.findByEmail("teste@email.com"))
+                .thenReturn(Optional.empty());
+
+        when(pendingCustomerRepository.existsByEmail("teste@email.com"))
+                .thenReturn(true);
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> authService.register(dto)
+        );
+
+        verify(pendingCustomerRepository, never()).save(any());
+
+    }
     //reset password
 
 
