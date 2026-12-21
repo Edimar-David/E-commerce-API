@@ -1,6 +1,7 @@
 package com.novastack.ecommerce.modules.auth.service;
 
 import com.novastack.ecommerce.modules.auth.dto.request.LoginRequestDTO;
+import com.novastack.ecommerce.modules.auth.dto.request.RegisterRequestDTO;
 import com.novastack.ecommerce.modules.auth.dto.response.AuthenticatedResponseDTO;
 import com.novastack.ecommerce.modules.auth.repository.PendingCustomerRepository;
 import com.novastack.ecommerce.modules.users.model.Customer;
@@ -87,5 +88,34 @@ public class AuthServiceTest {
 
     //register
 
+    @Test
+    void should_RegisterUser_When_RegistrationDataIsValid() {
+        RegisterRequestDTO dto = new RegisterRequestDTO(
+                "Teste",
+                "teste@email.com",
+                "password123",
+                "34 999999999"
+        );
+
+        when(userRepository.findByEmail("teste@email.com"))
+                .thenReturn(Optional.empty());
+
+        when(pendingCustomerRepository.existsByEmail("teste@email.com"))
+                .thenReturn(false);
+
+        when(passwordEncoder.encode("password123"))
+                .thenReturn("senha-criptografada");
+
+        authService.register(dto);
+
+        verify(pendingCustomerRepository).save(argThat(user ->
+                user.getName().equals("Teste")
+                        && user.getEmail().equals("teste@email.com")
+                        && user.getPassword().equals("senha-criptografada")
+        ));
+    }
+
     //reset password
+
+
 }
